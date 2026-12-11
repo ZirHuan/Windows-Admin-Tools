@@ -11,6 +11,7 @@ own changelogs and their own version numbers:
 - [`ServiceMonitor/CHANGELOG.md`](ServiceMonitor/CHANGELOG.md)
 - [`Network/CHANGELOG.md`](Network/CHANGELOG.md)
 - [`FileZilla/SftpFileLog/CHANGELOG.md`](FileZilla/SftpFileLog/CHANGELOG.md)
+- [`nemesISS/CHANGELOG.md`](nemesISS/CHANGELOG.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 Git tags are per-tool and prefixed with the tool name (this repo holds multiple
