@@ -1,4 +1,4 @@
-﻿# >>> IisLogLocation block v1.0 - identical copy in all NemesIIS scripts; edit lib/IisLogLocation.block.ps1 and run lib/Sync-IisLogBlock.sh
+﻿# >>> IisLogLocation block v1.0 - identical copy in all NemesIIS scripts; edit lib/IisLogLocation.block.ps1 and run lib/Sync-Blocks.sh
 # Purpose: find the IIS log directories that are really in use and warn when a directory looks wrong.
 # PS 2.0 compatible (runs remotely via Invoke-Command in Check-NemesIIS-AD.ps1): no ::new, [ordered], -in, .ForEach.
 function Get-IisLogLocation {

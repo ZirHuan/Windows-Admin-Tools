@@ -3,6 +3,28 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 [Semantic Versioning](https://semver.org/). Git tags: `nemesiss-vX.Y.Z`.
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- `Find-InternetFacingIIS.ps1`: evidence that servers are reachable from the internet (public
+  client IPs in IIS and HTTPERR logs, public NIC addresses, HTTP.sys ports). One domain, several,
+  the whole forest, or a list of servers (`-ComputerName`).
+- `Install-NemesIISPatch.ps1`: downloads and installs the December 2026 updates for Windows Server
+  2016-2025 from the Microsoft Update Catalog. Each file is checked against the catalog's hash.
+  `-DownloadOnly`, `-Offline`, exit codes 0 / 3010 / 1641 / 1 / 2. The first nemesISS script
+  that changes the server.
+- `Check-NemesIIS.ps1` and `Check-NemesIIS-AD.ps1`: December 2026 KB check (OOB + .NET CU for the
+  server's .NET branch, pending restart) and internet-exposure evidence. The AD report sorts
+  vulnerable + internet-facing servers first (`Prio`).
+- Shared blocks `lib/IisExposure.block.ps1` and `lib/Dec2026Patch.block.ps1`.
+
+### Changed
+- `lib/Sync-IisLogBlock.sh` replaced by `lib/Sync-Blocks.sh`, which syncs every `lib/*.block.ps1`.
+
+### Fixed
+- `Check-NemesIIS.ps1` compared .NET 4.6.2-4.7.2 servers against the 4.8 fixed build, so a
+  patched 4.7.2 server was reported as not patched. It now uses 4.7.4152.0, like the AD check.
+
 ## [1.0.0] - 2026-12-11
 
 ### Added
