@@ -8,6 +8,7 @@ own changelogs and their own version numbers:
 - [`M365/CHANGELOG-CalendarSharing.md`](M365/CHANGELOG-CalendarSharing.md)
 - [`Mail/CHANGELOG.md`](Mail/CHANGELOG.md)
 - [`DomainScanner/CHANGELOG.md`](DomainScanner/CHANGELOG.md)
+- [`Inventory/CHANGELOG.md`](Inventory/CHANGELOG.md)
 - [`ServiceMonitor/CHANGELOG.md`](ServiceMonitor/CHANGELOG.md)
 - [`Network/CHANGELOG.md`](Network/CHANGELOG.md)
 - [`FileZilla/SftpFileLog/CHANGELOG.md`](FileZilla/SftpFileLog/CHANGELOG.md)
