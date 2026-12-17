@@ -3,6 +3,23 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 [Semantic Versioning](https://semver.org/). Git tags: `nemesiss-vX.Y.Z`.
 
+## [1.3.0] - 2026-12-17
+
+### Added
+- `Find-NemesIISExploitAttempts.ps1` 1.1.0:
+  - Section 6: every other request from the client IPs whose exploit attempt got HTTP 200
+    (`followup-requests.csv`). POST/PUT and requests for script files (.aspx/.ashx/.cshtml/...)
+    that got 200 are flagged - that is how an upload or a web shell shows up after a working probe.
+  - Section 7: code and config files created or changed in the site folders since `-Since`
+    (`site-files-changed.csv`). Script-type files whose name occurs only once are listed in the
+    report; files a deployment writes again in every release copy are not.
+
+### Tested
+- Windows Server 2022 test bench with IIS, Windows PowerShell 5.1: synthetic log with two IPs that
+  got 200 (one followed by a POST to an .ashx and a GET of an .aspx, both flagged; another IP's
+  normal POST ignored) and a planted .aspx next to two release copies of one .cshtml (only the
+  .aspx listed).
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
