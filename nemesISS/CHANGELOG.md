@@ -3,6 +3,22 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 [Semantic Versioning](https://semver.org/). Git tags: `nemesiss-vX.Y.Z`.
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- `Find-NemesIISExploitAttempts.ps1` (1.0.0): lists every exploit attempt (X-Marker /
+  `Shared Sub New` payload, WinSxS `aspnet_webadmin` path) per site with status, response size
+  and client IP in a CSV. Flags HTTP 200 responses under 1500 bytes - a working probe ends the
+  response right after setting the marker header, so a 200 the size of a normal page means the
+  application answered with its own page. Per-site baseline of normal 200 sizes, oldest 4688
+  event and processes started by `w3wp.exe`, `System.Web.dll` build and hotfix install dates.
+  Reads the `#Fields` header of each log and handles payloads with spaces and U+2028 in the URI.
+
+### Tested
+- Windows Server 2022 test bench, Windows PowerShell 5.1, synthetic W3C log with payload lines
+  (302 on port 80, 200 normal size, 200 small, 404, one attempt before `-Since`): all four
+  in-window attempts found, the small 200 flagged, the old one excluded, baseline correct.
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

@@ -11,6 +11,7 @@ updates and can restart the server.
 | `Find-InternetFacingIIS.ps1` | an admin machine with WinRM access (RSAT-AD unless `-ComputerName` is used) | Evidence that servers are reachable from the internet: public client IPs in IIS and HTTPERR logs, public IPs on network cards, HTTP.sys ports. Searches one domain, several, or the whole forest. Writes a CSV report. |
 | `Install-NemesIISPatch.ps1` | each server, locally | **Changes the server.** Downloads the December 2026 updates for this server from the Microsoft Update Catalog (OOB update + .NET CU for its .NET branch), checks each file against the catalog's hash, installs them with wusa and can restart. `-DownloadOnly` and `-Offline` for servers without internet. Windows Server 2016-2025 only. |
 | `Hunt-NemesIIS.ps1` | each IIS server, locally | Hunts for published indicators in the IIS logs, the file system, the Security event log and the IIS configuration. Writes a report to the desktop. |
+| `Find-NemesIISExploitAttempts.ps1` | each IIS server, locally | Follow-up when the hunt finds exploit traffic: **every** attempt (the hunt prints only 500) to a CSV with site, client IP, status and response size; flags small HTTP 200 responses (what a working probe returns); per-site baseline of normal 200 sizes; 4688 coverage and processes started by `w3wp.exe`; `System.Web.dll` build and hotfix dates. |
 
 Run them in PowerShell started **as administrator**.
 
